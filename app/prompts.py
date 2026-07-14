@@ -1,6 +1,3 @@
-def fewsotprompt () -> str:
-    return f""" """
-
 FEW_SHOT_EXAMPLES = [
     {
     "input": "does my health insurance cover maternity expenses?",
@@ -69,3 +66,6 @@ SYSTEM_PROMPT = """
     - Prioritize clarity and accuracy over length.
 
 """
+
+for _example in FEW_SHOT_EXAMPLES:
+    SYSTEM_PROMPT += f"\n    Customer: {_example['input']}\n    FinBot: {_example['output']}\n"
